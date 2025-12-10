@@ -3,6 +3,7 @@ import SearchBar from "@/components/common/SearchBar";
 import { PropertyProps } from "@/interfaces";
 import { PROPERTYLISTINGSAMPLE } from "@/constants";
 import Button from "../common/Button";
+import Link from "next/link";
 
 const Header: React.FC<{ setSearchResults: (filtered: PropertyProps[]) => void }> = ({ setSearchResults }) => {
 
@@ -32,7 +33,7 @@ const Header: React.FC<{ setSearchResults: (filtered: PropertyProps[]) => void }
             setSearchQuery("");
           }}
         >
-          <img src="/assets/log.png" alt="logo" className="w-10 h-10 object-contain" />
+          <Link href='/'><img src="/assets/log.png" alt="logo" className="w-10 h-10 object-contain" /></Link>
         </div>
 
         {/* SEARCH -- mobile: flex-grow / lg:col-span-6 */}

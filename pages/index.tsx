@@ -2,11 +2,14 @@ import React, { useState } from "react";
 import Card from "@/components/common/Card";
 import Pill from "@/components/common/Pill";
 import { PropertyProps } from "@/interfaces"; 
-import { FILTERS } from "@/constants";
+import { FILTERS, PROPERTYLISTINGSAMPLE } from "@/constants";
 
-const Home: React.FC<{ searchResults: PropertyProps[] }> = ({ searchResults }) => {
+interface HomeProps {
+  searchResults?: PropertyProps[];
+}
+
+const Home: React.FC<HomeProps> = ({ searchResults = PROPERTYLISTINGSAMPLE }) => {
   const [activeFilter, setActiveFilter] = useState("");
-  
 
   // Compute displayList directly without useEffect
   const displayList = activeFilter
@@ -16,7 +19,7 @@ const Home: React.FC<{ searchResults: PropertyProps[] }> = ({ searchResults }) =
   return (
     <div>
       {/* Hero Section */}
-     <section
+      <section
         className="relative h-[380px] bg-cover bg-center text-white text-center flex flex-col justify-center items-center"
         style={{ backgroundImage: 'url("/assets/image20.png")' }}>
         {/* Mobile-only dark overlay */}
@@ -32,8 +35,7 @@ const Home: React.FC<{ searchResults: PropertyProps[] }> = ({ searchResults }) =
             The best prices for over 2 million properties worldwide.
           </p>
         </div>
-    </section>
-
+      </section>
 
       {/* Main Content */}
       <div className="container mx-auto py-6">
@@ -61,17 +63,16 @@ const Home: React.FC<{ searchResults: PropertyProps[] }> = ({ searchResults }) =
 
         {/* Property Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayList.map((property) => (
-            <Card key={property.name} data={property} />
-          ))}
+          {displayList.length > 0 ? (
+            displayList.map((property) => (
+              <Card key={property.name} data={property} />
+            ))
+          ) : (
+            <div className="col-span-full text-center py-8">
+              <p className="text-gray-500">No properties found matching your criteria.</p>
+            </div>
+          )}
         </div>
-
-        {/* Empty State */}
-        {displayList.length === 0 && (
-          <div className="text-center py-8">
-            <p className="text-gray-500">No properties found matching your criteria.</p>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -4,6 +4,7 @@ import { AmenityIcons } from './amenities';
 import { FILTERS } from '@/constants';
 import Button from "./Button";
 import Image from "next/image";
+import Link from 'next/link';
 
 interface CardProps {
   data: PropertyProps;
@@ -114,11 +115,11 @@ const Card: React.FC<CardProps> = ({ data }) => {
         {/* Price */}
         <div className="flex justify-between items-center pt-2">
           <p className="text-[#008489] font-bold text-lg">${data.price}/night</p>
-          <Button 
-            onClick={handleViewDetails}  
-            text="View Details" 
-            className="bg-[#008489] text-white px-4 py-2 rounded-lg hover:bg-white hover:text-[#008489] border transition text-sm" 
-          />
+       <Link href={`/property/${encodeURIComponent(data.name)}`}>
+    <button className="bg-[#008489] text-white px-4 py-2 rounded-lg hover:bg-white hover:text-[#008489] border transition text-sm hover:border-[#008489]">
+      View Details
+    </button>
+  </Link>
         </div>
       </div>
     </div>

@@ -1,3 +1,12 @@
+export interface ReviewProps {
+  id?: string;
+  name: string;
+  avatar: string;
+  rating: number;
+  comment: string;
+  date?: string;
+}
+
 export interface PropertyProps {
   name: string;
   address: {
@@ -16,6 +25,20 @@ export interface PropertyProps {
   image: string;
   discount: string;
   amenities: AmenityType[];
+  description?: string;
+  reviews?: ReviewProps[]; 
+}
+
+export interface BookingDetails {
+  propertyName: string;
+  price: number;
+  bookingFee: number;
+  totalNights: number;
+  startDate: string;
+  endDate: string;
+  imageUrl: string;
+  reviewScore: number;
+  reviewCount: number;
 }
 
 export type AmenityType = 
