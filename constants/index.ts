@@ -41,8 +41,8 @@ export const PROPERTYLISTINGSAMPLE: PropertyProps []  =  [
   {
     name: "Mountain Escape Chalet",
     address: {
-      state: "Aspen",
-      city: "Colorado",
+      state: "Colorado",
+      city: "Aspen",
       country: "USA"
     },
     rating: 4.70,

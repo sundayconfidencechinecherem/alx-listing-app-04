@@ -1,6 +1,7 @@
 import { PropertyProps } from "@/interfaces/index";
 import Image from 'next/image';
 import Link from 'next/link';
+import ReviewSection from "./ReviewSection";
 
 const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => {
   return (
@@ -134,6 +135,7 @@ const PropertyDetail: React.FC<{ property: PropertyProps }> = ({ property }) => 
           </Link>
         </div>
       </div>
+  <ReviewSection propertyId={property.name} />
     </div>
   );
 };

@@ -1,10 +1,61 @@
+// components/property/ReviewSection.tsx
+import { useState, useEffect } from "react";
+import axios from "axios";
 import { ReviewProps } from "@/interfaces";
 
 interface ReviewSectionProps {
-  reviews: ReviewProps[];
+  propertyId: string;
 }
 
-const ReviewSection: React.FC<ReviewSectionProps> = ({ reviews }) => {
+const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
+  const [reviews, setReviews] = useState<ReviewProps[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      if (!propertyId) return;
+      
+      try {
+        setLoading(true);
+        setError(null);
+        
+        const response = await axios.get(`/api/properties/${propertyId}/reviews`);
+        setReviews(response.data);
+      } catch (error) {
+        console.error("Error fetching reviews:", error);
+        setError("Failed to load reviews. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchReviews();
+  }, [propertyId]);
+
+  if (loading) {
+    return (
+      <div className="mt-8">
+        <h3 className="text-2xl font-semibold mb-6">Guest Reviews</h3>
+        <div className="text-center py-8">
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#008489] mb-4"></div>
+          <p className="text-gray-600">Loading reviews...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="mt-8">
+        <h3 className="text-2xl font-semibold mb-6">Guest Reviews</h3>
+        <div className="text-center py-8">
+          <p className="text-red-500">{error}</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-8">
       <h3 className="text-2xl font-semibold mb-6">Guest Reviews</h3>
